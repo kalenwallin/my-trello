@@ -1,0 +1,6 @@
+/* Remove Inbox and Planner: their toggles in the bottom nav, their panels, and the panel resize handles. */
+#island-nav > div:has([data-testid="panel-nav-inbox-button"], [data-testid="panel-nav-planner-button"]),
+[data-testid="split-screen-panel"]:has([data-testid="inbox-container"], [data-testid="planner"]),
+div:has(> [data-testid="resize-divider"]) {
+  display: none !important;
+}

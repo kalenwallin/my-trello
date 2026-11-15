@@ -6,7 +6,7 @@ set -euo pipefail
 
 SRC="/Applications/Trello.app"
 HERE="${0:A:h}"
-OUT="${1:-$HERE/Trello Modded.app}"
+OUT="${1:-$HOME/Applications/Trello Modded.app}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -32,6 +32,9 @@ node -e '
 
 # 3. New identity so macOS treats it as a separate app.
 /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.atlassian.trello.modded" "$OUT/Contents/Info.plist"
+# Display name only: CFBundleName must stay "Trello" or Electron cannot find its helper apps.
+/usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Trello Modded" "$OUT/Contents/Info.plist" 2>/dev/null \
+  || /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Trello Modded" "$OUT/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Delete :ElectronAsarIntegrity" "$OUT/Contents/Info.plist" 2>/dev/null || true
 
 # 4. Ad-hoc re-sign without the App Store sandbox entitlements.
@@ -46,5 +49,8 @@ if [[ -e "$MODS" && ! -L "$MODS" ]]; then
 else
   ln -sfn "$HERE/mods" "$MODS"
 fi
+# 6. Register with LaunchServices/Spotlight so launchers (Raycast, Spotlight) find it.
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$OUT"
+mdimport "$OUT"
 echo "Built: $OUT"
 echo "Mods:  $HERE/mods/style.css and script.js"

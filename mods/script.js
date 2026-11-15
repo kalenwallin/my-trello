@@ -11,8 +11,26 @@ const hideListActions = () => {
   }
 };
 
+// Inbox and Planner are hidden in style.css. If Trello still has one open (saved state, keyboard
+// shortcut), toggle it closed so the board gets the full width and Trello's own state agrees.
+const closeInboxAndPlanner = () => {
+  for (const id of ['panel-nav-inbox-button', 'panel-nav-planner-button']) {
+    document.querySelector(`[data-testid="${id}"][aria-checked="true"]`)?.click();
+  }
+};
+
+const runMods = () => {
+  hideListActions();
+  closeInboxAndPlanner();
+};
+
 if (!window.__trelloMods) {
   window.__trelloMods = true;
-  new MutationObserver(hideListActions).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(runMods).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['aria-checked'],
+  });
 }
-hideListActions();
+runMods();
