@@ -1,6 +1,6 @@
 // Trello mods: runs on every trello.com page load. Edit freely, then press Cmd+R in the app.
 // Menu items to remove from the list actions ("...") menu, matched by their visible label.
-const HIDE_LIST_ACTIONS = ['Pin list', 'Unpin list'];
+const HIDE_LIST_ACTIONS = ['Pin list', 'Unpin list', 'Add card', 'Sort by', 'Watch', 'Unwatch'];
 
 const hideListActions = () => {
   for (const popover of document.querySelectorAll('[data-testid="list-actions-popover"]')) {

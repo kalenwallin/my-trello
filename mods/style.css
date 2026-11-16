@@ -180,3 +180,9 @@ html[data-mods-board-theme] #header input::placeholder {
 #mods-close-button * {
   cursor: pointer !important;
 }
+
+/* Remove the entire list Automation group, including its leading divider. */
+[data-testid="list-actions-popover"] section:has(> h3 > button[aria-expanded]),
+[data-testid="list-actions-popover"] li:has(+ section > h3 > button[aria-expanded]) {
+  display: none !important;
+}
