@@ -104,3 +104,43 @@ nav:has(> #island-nav) {
 [data-testid="board-menu-popover"] li[aria-hidden="true"]:has(+ li [data-testid="board-menu-report-abuse-button"]) {
   display: none !important;
 }
+
+/* One continuous board backdrop behind the title bar and lists. Fixed attachment makes
+   both background layers use the viewport as their sizing/positioning reference. */
+html[data-mods-board-theme] #surface {
+  background: var(--mods-board-color) var(--mods-board-image) center / cover fixed !important;
+}
+html[data-mods-board-theme] #trello-board-root {
+  background-attachment: fixed !important;
+}
+html[data-mods-board-theme] #trello-board-root-low-res-background-preview {
+  display: none !important;
+}
+html[data-mods-board-theme] #header {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+html[data-mods-board-theme] :is(#header, .js-board-header > div > span, #mods-close-button) {
+  color: var(--dynamic-text) !important;
+  --ds-text: var(--dynamic-text);
+  --ds-text-subtle: var(--dynamic-text);
+  --ds-text-subtlest: var(--dynamic-text);
+  --ds-icon: var(--dynamic-icon);
+  --ds-icon-subtle: var(--dynamic-icon);
+}
+html[data-mods-board-theme] #mods-close-button:hover {
+  background: var(--dynamic-button-hovered);
+}
+html[data-mods-board-theme] #header [data-ds--text-field--container] {
+  background: var(--dynamic-button-hovered) !important;
+  border-color: var(--dynamic-text-transparent) !important;
+}
+html[data-mods-board-theme] #header input {
+  background: transparent !important;
+  color: var(--dynamic-text) !important;
+}
+html[data-mods-board-theme] #header input::placeholder {
+  color: var(--dynamic-text) !important;
+  opacity: .8;
+}

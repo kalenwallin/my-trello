@@ -40,11 +40,25 @@ const syncTitleBar = () => {
   for (const [key, value] of Object.entries(vars)) {
     if (root.getPropertyValue(key) !== value) root.setProperty(key, value);
   }
-  for (const el of halves) {
-    if (el.dataset.modsTheme === header.style.cssText) continue;
-    el.dataset.modsTheme = header.style.cssText;
-    for (const prop of header.style) {
-      if (prop.startsWith('--dynamic-')) el.style.setProperty(prop, header.style.getPropertyValue(prop));
+  // Trello derives this palette from the selected board background (including photos).
+  const board = document.querySelector('#trello-board-root');
+  const palette = document.querySelector('.board-wrapper');
+  const surface = document.querySelector('#surface');
+  if (!board || !palette || !surface) {
+    document.documentElement.removeAttribute('data-mods-board-theme');
+    return;
+  }
+  document.documentElement.setAttribute('data-mods-board-theme', 'true');
+  const background = getComputedStyle(board);
+  const set = (el, key, value) => {
+    if (el.style.getPropertyValue(key) !== value) el.style.setProperty(key, value);
+  };
+  set(surface, '--mods-board-image', background.backgroundImage);
+  set(surface, '--mods-board-color', background.backgroundColor);
+  const colors = getComputedStyle(palette);
+  for (const el of [header, ...halves, document.getElementById('mods-close-button')].filter(Boolean)) {
+    for (const prop of palette.style) {
+      if (prop.startsWith('--dynamic-')) set(el, prop, colors.getPropertyValue(prop));
     }
   }
 };
@@ -83,7 +97,7 @@ if (!window.__trelloMods) {
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ['aria-checked'],
+    attributeFilter: ['aria-checked', 'style', 'class'],
   });
   window.addEventListener('resize', runMods);
 }

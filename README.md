@@ -24,6 +24,7 @@ Edit the files in `mods/`, then press Cmd+R in the app.
 - Removes the Views switcher next to the board name.
 - Removes the "Create from template" button in each list footer.
 - Removes the bottom nav (Board / Switch boards) so lists run to the bottom of the window. Press `b` to switch boards.
+- Shows the board background through the title bar and uses the board’s adaptive contrast palette for its controls and search field.
 - Moves the board header row (board name, automation, filter, star, menu) into the title bar.
 - Removes Share/member avatars, Power-Ups, Stickers, and Report abuse from the board overflow menu.
 - Removes Create, Feedback, board member avatars, Power-Ups, Share, and Visibility from the header.
