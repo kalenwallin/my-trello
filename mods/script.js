@@ -28,12 +28,12 @@ const syncTitleBar = () => {
   const name = halves.find((el) => el.querySelector('[data-testid="board-name-container"]'));
   const actions = halves.find((el) => el !== name);
   const width = (el) => (el ? Math.ceil(el.getBoundingClientRect().width) : 0);
-  const space = (el) => (width(el) ? `${width(el) + 8}px` : '0px');
+  const space = (el) => (width(el) ? `${width(el) + 4}px` : '0px');
   const rect = (el) => el?.getBoundingClientRect();
   const vars = {
     '--mods-name-left': `${Math.round(rect(header.children[1])?.left ?? 122)}px`,
     '--mods-name-space': space(name),
-    '--mods-actions-right': `${Math.round(window.innerWidth - (rect(header.lastElementChild)?.left ?? window.innerWidth) + 8)}px`,
+    '--mods-actions-right': `${Math.round(window.innerWidth - (rect(header.lastElementChild)?.left ?? window.innerWidth) + 4)}px`,
     '--mods-actions-space': space(actions),
   };
   const root = document.documentElement.style;

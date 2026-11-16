@@ -144,3 +144,39 @@ html[data-mods-board-theme] #header input::placeholder {
   color: var(--dynamic-text) !important;
   opacity: .8;
 }
+
+/* Match the 4px spacing of the board actions across the left controls and search. */
+#header {
+  padding-left: 44px !important;
+  gap: 4px !important;
+}
+#header > div:first-child a {
+  width: 32px;
+  padding-inline: 4px !important;
+  box-sizing: border-box;
+}
+#header > div:nth-child(2) {
+  min-width: 0;
+  justify-content: flex-start;
+}
+#header > div:nth-child(2) > div:has(input) {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+[data-testid="board-name-display"],
+[data-testid="board-name-input"] {
+  padding-inline: 6px !important;
+}
+
+/* Make title bar actions visibly clickable; text inputs keep their text cursor. */
+#header :is(button, a, [role="button"]),
+#header :is(button, a, [role="button"]) *,
+.js-board-header > div > span :is(button, a, [role="button"]),
+.js-board-header > div > span :is(button, a, [role="button"]) *,
+[data-testid="board-name-container"],
+[data-testid="board-name-display"],
+#mods-close-button,
+#mods-close-button * {
+  cursor: pointer !important;
+}
