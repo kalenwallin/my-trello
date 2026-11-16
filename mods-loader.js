@@ -1,6 +1,6 @@
 // Injected entry point for "Trello Modded". Runs before Trello's own main process code.
 // Loads user CSS/JS from <userData>/mods/ into every trello.com page.
-const { app } = require('electron');
+const { app, BrowserWindow } = require('electron');
 const fs = require('fs');
 const path = require('path');
 
@@ -21,12 +21,20 @@ const read = (name) => {
 };
 
 app.on('web-contents-created', (_event, wc) => {
+  // Pages have no direct line to the main process, so mods ask for a quit by logging this exact message.
+  wc.on('console-message', (event, _level, legacyMessage) => {
+    if ((event.message ?? legacyMessage) === '[trello-mods] quit') app.quit();
+  });
   wc.on('dom-ready', () => {
     let host = '';
     try {
       host = new URL(wc.getURL()).hostname;
     } catch {}
     if (host !== 'trello.com' && !host.endsWith('.trello.com')) return;
+    // mods/ draws its own close button, so drop the native traffic lights on the window showing Trello.
+    try {
+      BrowserWindow.fromWebContents(wc)?.setWindowButtonVisibility(false);
+    } catch {}
     const css = read('style.css');
     const js = read('script.js');
     if (css) wc.insertCSS(css).catch(() => {});

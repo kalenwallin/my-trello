@@ -21,6 +21,13 @@ Edit the files in `mods/`, then press Cmd+R in the app.
 
 - Hides "Pin list" / "Unpin list" in the list actions menu.
 - Removes Inbox and Planner: hides their bottom-nav toggles and panels, and closes either one if Trello opens it.
+- Removes the Views switcher next to the board name.
+- Removes the "Create from template" button in each list footer.
+- Removes the bottom nav (Board / Switch boards) so lists run to the bottom of the window. Press `b` to switch boards.
+- Moves the board header row (board name, automation, filter, star, menu) into the title bar.
+- Removes Share/member avatars, Power-Ups, Stickers, and Report abuse from the board overflow menu.
+- Removes Create, Feedback, board member avatars, Power-Ups, Share, and Visibility from the header.
+- Replaces the macOS window controls with a single × button that quits the app (needs a rebuild with `./patch-trello.sh`, since the loader hides the native controls).
 
 ## Notes
 

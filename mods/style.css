@@ -4,3 +4,103 @@
 div:has(> [data-testid="resize-divider"]) {
   display: none !important;
 }
+
+/* Remove the Views switcher next to the board name. */
+[data-testid="board-header"] div:has(> div > div > [data-testid^="view-switcher-button"]) {
+  display: none !important;
+}
+
+/* Remove the "Create from template" button in each list footer. */
+[data-testid="list-footer"] div:has(> [data-testid="card-template-list-button"]) {
+  display: none !important;
+}
+
+/* Remove the bottom nav (Board / Switch boards) and give its reserved space back to the lists. */
+nav:has(> #island-nav) {
+  display: none !important;
+}
+#board[data-testid="lists"] {
+  padding-bottom: 12px !important;
+}
+
+/* Declutter the header: Create, Feedback ("Share your thoughts"), board member avatars, Power-Ups, Share,
+   Visibility. */
+#header div:has(> [data-testid="header-create-menu-button"]),
+#header div:has(> button[aria-label="Feedback"]),
+.js-board-header div:has(> div > [data-testid="board-facepile-member"]),
+.js-board-header div:has(> div > button[aria-label="Power-Ups"]),
+.js-board-header div:has(> div > [data-testid="board-share-button"]),
+.js-board-header span:has(> div > [data-testid^="board-visibility-option"]) {
+  display: none !important;
+}
+
+/* Move the board header row (name on the left, actions on the right) up into the title bar.
+   The row itself collapses to nothing; its two halves are pinned over the title bar, and script.js
+   measures them (--mods-* variables) so the search box can shrink to make room. */
+.js-board-header {
+  height: 0 !important;
+  min-height: 0 !important;
+  background: none !important;
+  /* A backdrop-filter would make this row the anchor for the pinned halves below. */
+  backdrop-filter: none !important;
+}
+.js-board-header > div {
+  height: 0 !important;
+  padding: 0 !important;
+}
+.js-board-header > div > span {
+  position: fixed !important;
+  top: 8px;
+  z-index: 1000;
+  height: 32px;
+  -webkit-app-region: no-drag;
+}
+.js-board-header > div > span:has([data-testid="board-name-container"]) {
+  left: var(--mods-name-left, 122px);
+  max-width: min(320px, 25vw);
+  overflow: hidden;
+}
+.js-board-header > div > span:not(:has([data-testid="board-name-container"])) {
+  right: var(--mods-actions-right, 128px);
+}
+#header > div:nth-child(2) {
+  padding-left: var(--mods-name-space, 0px);
+  padding-right: var(--mods-actions-space, 0px);
+}
+
+/* Close button that replaces the macOS traffic lights (mods-loader.js hides those; script.js adds this). */
+#header {
+  padding-left: 48px !important;
+}
+#mods-close-button {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ds-icon-subtle, #a9abaf);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+#mods-close-button:hover {
+  background: var(--ds-background-neutral-hovered, #091e4224);
+  color: var(--ds-text, #cecfd2);
+}
+
+/* Declutter only the board overflow menu, including the Share/member row and its divider. */
+[data-testid="board-menu-popover"] li:has([data-testid="board-facepile-popover-member"]),
+[data-testid="board-menu-popover"] li:has([data-testid="board-facepile-popover-member"]) + li[aria-hidden="true"],
+[data-testid="board-menu-popover"] li:has([data-testid="power-ups-button"]),
+[data-testid="board-menu-popover"] li:has([data-testid="stickers-button"]),
+[data-testid="board-menu-popover"] li:has([data-testid="board-menu-report-abuse-button"]),
+[data-testid="board-menu-popover"] li[aria-hidden="true"]:has(+ li [data-testid="board-menu-report-abuse-button"]) {
+  display: none !important;
+}

@@ -19,9 +19,62 @@ const closeInboxAndPlanner = () => {
   }
 };
 
+// style.css pins the board header's two halves (name, actions) over the title bar. Measure them so
+// the title bar can leave room, and give them the title bar's colors instead of the board's.
+const syncTitleBar = () => {
+  const header = document.querySelector('#header');
+  if (!header) return;
+  const halves = [...document.querySelectorAll('.js-board-header > div > span')];
+  const name = halves.find((el) => el.querySelector('[data-testid="board-name-container"]'));
+  const actions = halves.find((el) => el !== name);
+  const width = (el) => (el ? Math.ceil(el.getBoundingClientRect().width) : 0);
+  const space = (el) => (width(el) ? `${width(el) + 8}px` : '0px');
+  const rect = (el) => el?.getBoundingClientRect();
+  const vars = {
+    '--mods-name-left': `${Math.round(rect(header.children[1])?.left ?? 122)}px`,
+    '--mods-name-space': space(name),
+    '--mods-actions-right': `${Math.round(window.innerWidth - (rect(header.lastElementChild)?.left ?? window.innerWidth) + 8)}px`,
+    '--mods-actions-space': space(actions),
+  };
+  const root = document.documentElement.style;
+  for (const [key, value] of Object.entries(vars)) {
+    if (root.getPropertyValue(key) !== value) root.setProperty(key, value);
+  }
+  for (const el of halves) {
+    if (el.dataset.modsTheme === header.style.cssText) continue;
+    el.dataset.modsTheme = header.style.cssText;
+    for (const prop of header.style) {
+      if (prop.startsWith('--dynamic-')) el.style.setProperty(prop, header.style.getPropertyValue(prop));
+    }
+  }
+};
+
+// The native window controls are hidden by mods-loader.js. This single button quits the app instead;
+// the loader watches the console for this message.
+const addCloseButton = () => {
+  if (!document.body || document.getElementById('mods-close-button')) return;
+  const button = document.createElement('button');
+  button.id = 'mods-close-button';
+  button.type = 'button';
+  button.title = 'Quit Trello';
+  button.setAttribute('aria-label', 'Quit Trello');
+  button.innerHTML =
+    '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg>';
+  button.addEventListener('click', () => console.log('[trello-mods] quit'));
+  document.body.append(button);
+};
+
+let syncQueued = false;
 const runMods = () => {
   hideListActions();
   closeInboxAndPlanner();
+  addCloseButton();
+  if (syncQueued) return;
+  syncQueued = true;
+  requestAnimationFrame(() => {
+    syncQueued = false;
+    syncTitleBar();
+  });
 };
 
 if (!window.__trelloMods) {
@@ -32,5 +85,6 @@ if (!window.__trelloMods) {
     attributes: true,
     attributeFilter: ['aria-checked'],
   });
+  window.addEventListener('resize', runMods);
 }
 runMods();
