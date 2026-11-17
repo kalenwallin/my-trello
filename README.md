@@ -19,6 +19,7 @@ Edit the files in `mods/`, then press Cmd+R in the app.
 
 ## Current mods
 
+- Removes Change members and Mirror from the card right-click menu.
 - Hides Add card, Sort by, Pin/Unpin list, Watch/Unwatch, and the Automation section in the list actions menu.
 - Removes Inbox and Planner: hides their bottom-nav toggles and panels, and closes either one if Trello opens it.
 - Removes the Views switcher next to the board name.

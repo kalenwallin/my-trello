@@ -186,3 +186,9 @@ html[data-mods-board-theme] #header input::placeholder {
 [data-testid="list-actions-popover"] li:has(+ section > h3 > button[aria-expanded]) {
   display: none !important;
 }
+
+/* Remove member assignment and mirroring from the card quick editor (right-click menu). */
+[data-testid="quick-card-editor-buttons"] li:has([data-testid="quick-card-editor-change-members"]),
+[data-testid="quick-card-editor-buttons"] li:has([data-testid="mirror-new-button"]) {
+  display: none !important;
+}
