@@ -11,6 +11,20 @@ const hideListActions = () => {
   }
 };
 
+// The card detail Members shortcut has no identifying attribute, so match its visible label.
+const hideCardDetailMembers = () => {
+  const actions = document.querySelector(
+    '[data-testid="card-back-name"][role="dialog"] main ul:has(> li > button[aria-label="Add to card"])',
+  );
+  if (!actions) return;
+
+  for (const button of actions.querySelectorAll(':scope > li button')) {
+    if (button.textContent.trim() !== 'Members') continue;
+    const item = button.closest('li');
+    if (item.style.display !== 'none') item.style.display = 'none';
+  }
+};
+
 // Inbox and Planner are hidden in style.css. If Trello still has one open (saved state, keyboard
 // shortcut), toggle it closed so the board gets the full width and Trello's own state agrees.
 const closeInboxAndPlanner = () => {
@@ -81,6 +95,7 @@ const addCloseButton = () => {
 let syncQueued = false;
 const runMods = () => {
   hideListActions();
+  hideCardDetailMembers();
   closeInboxAndPlanner();
   addCloseButton();
   if (syncQueued) return;

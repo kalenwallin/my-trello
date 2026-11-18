@@ -192,3 +192,55 @@ html[data-mods-board-theme] #header input::placeholder {
 [data-testid="quick-card-editor-buttons"] li:has([data-testid="mirror-new-button"]) {
   display: none !important;
 }
+
+/* Remove the Power-ups button and its wrapper from the card detail toolbar. */
+[data-testid="card-back-name"][role="dialog"] nav [role="presentation"]:has(> button[aria-label="Power-ups"]) {
+  display: none !important;
+}
+
+/* Reserve a slot in the wrapping action row and anchor Trello's own controls to it. */
+@supports (top: anchor(top)) and (position-visibility: anchors-visible) {
+  [data-testid="card-back-name"][role="dialog"]:has(nav [data-testid="card-back-activity-button"]) {
+    --mods-card-tool-size: 32px;
+    --mods-card-tool-gap: 8px;
+
+    & main ul:has(> li > button[aria-label="Add to card"])::after {
+      content: "";
+      flex: 0 0 calc(2 * var(--mods-card-tool-size) + var(--mods-card-tool-gap));
+      height: var(--mods-card-tool-size);
+      anchor-name: --mods-card-tools;
+    }
+
+    &:has(main button[aria-label="Add to card"]) nav:has([data-testid="card-back-activity-button"]) {
+      position-anchor: --mods-card-tools;
+      inset: anchor(top) auto auto anchor(left) !important;
+      position-visibility: anchors-visible;
+      width: max-content !important;
+      transform: none !important;
+      animation: none !important;
+      z-index: 2 !important;
+
+      & > [role="group"] {
+        background: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        gap: var(--mods-card-tool-gap) !important;
+      }
+
+      & [role="separator"],
+      & [role="group"] > [role="presentation"] > button > span:last-child {
+        display: none !important;
+      }
+
+      & [role="group"] > [role="presentation"] > button {
+        box-sizing: border-box;
+        width: var(--mods-card-tool-size);
+        height: var(--mods-card-tool-size);
+        justify-content: center;
+        padding: 0 !important;
+        box-shadow: inset 0 0 0 1px var(--ds-border);
+      }
+    }
+  }
+}
