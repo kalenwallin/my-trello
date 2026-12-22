@@ -42,4 +42,4 @@ Edit the files in `mods/`, then press Cmd+R in the app.
 
 ## License
 
-[MIT](LICENSE). This covers the code in this repo, not Trello itself or its icon (`trello-icon.png`), which belong to Atlassian. This is an unofficial project, not affiliated with Atlassian.
+[MIT](LICENSE). This covers the code in this repo, not Trello itself, which belongs to Atlassian. This is an unofficial project, not affiliated with Atlassian.
