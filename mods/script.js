@@ -25,6 +25,71 @@ const hideCardDetailMembers = () => {
   }
 };
 
+const COPY_LINK_ICON =
+  '<path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M6.5 9.5l3-3M7.25 4.5l1.5-1.5a3 3 0 0 1 4.25 4.25l-1.5 1.5M8.75 11.5L7.25 13A3 3 0 0 1 3 8.75l1.5-1.5"/>';
+const COPIED_ICON =
+  '<path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l3.5 3.5L13 4.5"/>';
+
+const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // The async clipboard API can be refused, so fall back to a synthetic copy event.
+    const onCopy = (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      event.clipboardData.setData('text/plain', text);
+    };
+    window.addEventListener('copy', onCopy, true);
+    const copied = document.execCommand('copy');
+    window.removeEventListener('copy', onCopy, true);
+    return copied;
+  }
+};
+
+// Add a copy link button to the left of the cover button in the card detail toolbar. Cloning the
+// close button's item picks up Trello's own (hashed) toolbar button styles.
+const addCopyLinkButton = () => {
+  const header = document.querySelector('[data-testid="card-back-name"][role="dialog"] header');
+  const next = (
+    header?.querySelector('[data-testid="card-back-cover-button"]') ||
+    header?.querySelector('[data-testid="card-back-actions-button"]')
+  )?.closest('li');
+  if (!next) return;
+
+  const existing = header.querySelector('.mods-copy-link');
+  if (existing) {
+    // Trello can render the cover button after ours, so keep the order right.
+    if (existing.nextElementSibling !== next) next.before(existing);
+    return;
+  }
+
+  const template = header.querySelector('button[aria-label="Close dialog"]')?.closest('li');
+  if (!template) return;
+  const item = template.cloneNode(true);
+  item.classList.add('mods-copy-link');
+  const button = item.querySelector('button');
+  const svg = item.querySelector('svg');
+  const show = (icon, label) => {
+    svg.innerHTML = icon;
+    button.title = label;
+    button.setAttribute('aria-label', label);
+  };
+  show(COPY_LINK_ICON, 'Copy link');
+
+  let reset;
+  button.addEventListener('click', async () => {
+    // Drop the title slug to match the short link in Trello's Share menu.
+    const path = location.pathname.match(/^\/c\/[^/]+/)?.[0];
+    if (!path || !(await copyText(location.origin + path))) return;
+    show(COPIED_ICON, 'Link copied');
+    clearTimeout(reset);
+    reset = setTimeout(() => show(COPY_LINK_ICON, 'Copy link'), 1500);
+  });
+  next.before(item);
+};
+
 // Inbox and Planner are hidden in style.css. If Trello still has one open (saved state, keyboard
 // shortcut), toggle it closed so the board gets the full width and Trello's own state agrees.
 const closeInboxAndPlanner = () => {
@@ -96,6 +161,7 @@ let syncQueued = false;
 const runMods = () => {
   hideListActions();
   hideCardDetailMembers();
+  addCopyLinkButton();
   closeInboxAndPlanner();
   addCloseButton();
   if (syncQueued) return;
