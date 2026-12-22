@@ -39,3 +39,7 @@ Edit the files in `mods/`, then press Cmd+R in the app.
 - Requires Trello from the Mac App Store and Node.js (for `npx`).
 - The modded copy is unsandboxed, has its own profile, and does not auto-update.
 - `TRELLO_MODS_DEBUG_PORT=9334` enables Chrome remote debugging on that port.
+
+## License
+
+[MIT](LICENSE). This covers the code in this repo, not Trello itself or its icon (`trello-icon.png`), which belong to Atlassian. This is an unofficial project, not affiliated with Atlassian.
